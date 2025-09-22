@@ -1,0 +1,212 @@
+// NAVBAR BASE
+.navbar {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 0.75rem 0;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    &__content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        &--desktop {
+            display: flex;
+        }
+    }
+
+    &__burger {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #333;
+        svg {
+            stroke-width: 2;
+            transition: stroke 0.2s ease;
+        }
+
+        &:hover svg {
+            stroke: #e63946;
+        }
+    }
+
+    &__drawer {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: #fff;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        padding: 2rem 1.5rem;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        flex-direction: column;
+        gap: 2rem;
+
+        &.is-open {
+            right: 0;
+        }
+    }
+
+    &__drawer-actions {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+// NAV LINKS
+.navlinks {
+    &__list {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__item {
+        position: relative;
+
+        &--dropdown:hover .navlinks__dropdown {
+            display: block;
+        }
+    }
+
+    &__link {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.2s ease;
+
+        &:hover,
+        &.is-active {
+            color: #e63946;
+        }
+    }
+
+    &__dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 180px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 0.5rem 0;
+        z-index: 10;
+
+        transform: translateX(100%);
+        opacity: 0;
+        transition:
+            transform 0.35s ease,
+            opacity 0.25s ease;
+
+        &.is-open {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    &__dropdown-item {
+        list-style: none;
+    }
+
+    &__dropdown-link {
+        display: block;
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+        color: #333;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #f5f5f5;
+            color: #e63946;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        &__actions--desktop {
+            display: none;
+        }
+
+        &__burger {
+            display: flex;
+        }
+
+        &__drawer {
+            display: flex;
+        }
+        &__close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            align-self: flex-end;
+            margin-bottom: 1.5rem;
+
+            svg {
+                stroke: #333;
+                transition: stroke 0.2s ease;
+            }
+
+            &:hover svg {
+                stroke: #e63946;
+            }
+        }
+    }
+
+    .navbar__drawer {
+        .navlinks {
+            display: block;
+        }
+    }
+
+    .navlinks {
+        display: none;
+
+        &__list {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        &__item {
+            width: 100%;
+        }
+
+        &__dropdown {
+            position: static;
+            border: none;
+            box-shadow: none;
+            padding-left: 1rem;
+        }
+
+        &__dropdown-link {
+            padding: 0.5rem 0;
+        }
+    }
+}

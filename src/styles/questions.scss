@@ -1,0 +1,30 @@
+.header {
+    background: #003366;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.question-card {
+    border: 1px solid #ccc;
+    background: #fff;
+    margin-top: 20px;
+    padding: 15px;
+
+    .question-header {
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .question-block {
+        background: #f9f9f9;
+        padding: 10px;
+        font-family: "Courier New", monospace;
+        border-left: 3px solid #003366;
+        margin-bottom: 15px;
+        white-space: pre-wrap;
+    }
+}

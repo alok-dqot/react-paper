@@ -1,0 +1,262 @@
+// Variables
+$primary-color: #228be6;
+$primary-dark: #1976d2;
+$gradient-start: #8b1538;
+$gradient-end: #a91b47;
+$white: #ffffff;
+$white-alpha-15: rgba(255, 255, 255, 0.15);
+$white-alpha-20: rgba(255, 255, 255, 0.2);
+$white-alpha-10: rgba(255, 255, 255, 0.1);
+$white-alpha-70: rgba(255, 255, 255, 0.7);
+$primary-alpha-50: rgba(34, 139, 230, 0.5);
+$primary-alpha-40: rgba(34, 139, 230, 0.4);
+
+// Main component styles
+.newsletter-follow {
+    background: linear-gradient(135deg, $gradient-start 0%, $gradient-end 100%);
+    //   padding: 4rem 1rem;
+    color: $white;
+    display: flex;
+    align-items: center;
+
+    padding: 20px 10px;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .content-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    // Newsletter Section
+    .newsletter-section {
+        max-width: 500px;
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+
+            .input-wrapper {
+                position: relative;
+                flex: 1;
+
+                .input-label {
+                    position: absolute;
+                    top: -0.5rem;
+                    left: 1rem;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    color: $white-alpha-70;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .email-input {
+                    width: 100%;
+
+                    border: none;
+                    border-radius: 5px;
+                    padding: 10px 12px;
+
+                    background: $white-alpha-15;
+                    color: $white;
+                    backdrop-filter: blur(10px);
+                    transition: all 0.3s ease;
+
+                    &::placeholder {
+                        color: $white-alpha-70;
+                    }
+
+                    &:focus {
+                        outline: none;
+                    }
+                }
+            }
+
+            .subscribe-btn {
+                background: $primary-color;
+                color: $white;
+                border: none;
+                padding: 10px 12px;
+                border-radius: 5px;
+                font-weight: 600;
+
+                cursor: pointer;
+                transition: all 0.3s ease;
+                white-space: nowrap;
+
+                &:hover {
+                    background: $primary-dark;
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 20px $primary-alpha-40;
+                }
+            }
+        }
+    }
+
+    // Follow Section
+    .follow-section {
+        text-align: center;
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-around;
+
+            .social-link {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-decoration: none;
+                color: $white;
+                transition: all 0.3s ease;
+                padding: 1rem 0.5rem;
+                border-radius: 12px;
+
+                &:hover {
+                    background: $white-alpha-10;
+                    transform: translateY(-4px);
+
+                    .social-icon {
+                        color: $primary-color;
+                        transform: scale(1.1);
+                    }
+                }
+
+                .social-icon {
+                    width: 2rem;
+                    height: 2rem;
+                    margin-bottom: 0.5rem;
+                    transition: all 0.3s ease;
+                }
+
+                .social-label {
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}
+
+// Responsive Design
+// Tablet
+@media (max-width: 768px) {
+    .newsletter-follow {
+        padding: 3rem 1rem;
+
+        .content-wrapper {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .newsletter-section {
+            .newsletter-title {
+                font-size: 1.875rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: stretch;
+
+                .subscribe-btn {
+                    margin-top: 1rem;
+                }
+            }
+        }
+
+        .follow-section {
+            .follow-title {
+                font-size: 1.875rem;
+            }
+
+            .social-links {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+    }
+}
+
+// Mobile
+@media (max-width: 480px) {
+    .newsletter-follow {
+        padding: 2.5rem 1rem;
+
+        .content-wrapper {
+            gap: 2.5rem;
+        }
+
+        .newsletter-section {
+            .newsletter-title {
+                font-size: 1.5rem;
+            }
+
+            .newsletter-description {
+                font-size: 1rem;
+            }
+        }
+
+        .follow-section {
+            .follow-title {
+                font-size: 1.5rem;
+            }
+
+            .social-links {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+
+                .social-link {
+                    padding: 0.75rem 0.25rem;
+
+                    .social-icon {
+                        width: 1.5rem;
+                        height: 1.5rem;
+                    }
+
+                    .social-label {
+                        font-size: 0.75rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Extra small mobile
+@media (max-width: 360px) {
+    .newsletter-follow {
+        .newsletter-section {
+            .newsletter-title {
+                font-size: 1.25rem;
+            }
+
+            .newsletter-form {
+                .email-input {
+                    padding: 0.875rem 1rem;
+                }
+
+                .subscribe-btn {
+                    padding: 0.875rem 1.5rem;
+                }
+            }
+        }
+
+        .follow-section {
+            .follow-title {
+                font-size: 1.25rem;
+            }
+        }
+    }
+}
